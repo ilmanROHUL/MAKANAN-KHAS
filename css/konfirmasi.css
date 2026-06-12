@@ -1,0 +1,380 @@
+:root {
+  --cream: #f6f3eb;
+  --green: #2f6b4f;
+  --green-dark: #1f4d3a;
+  --border: #ddd;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--cream);
+  margin: 0;
+}
+
+/* CONTAINER */
+.konfirmasi-container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.judul {
+  color: var(--green-dark);
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--green);
+  padding-bottom: 10px;
+}
+
+/* GRID */
+.konfirmasi-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 30px;
+}
+
+/* FORM */
+.form-konfirmasi {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+small {
+  font-size: 12px;
+  color: #666;
+}
+
+.form-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.form-action button {
+  background: var(--green);
+  color: white;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.form-action button:hover {
+  background: var(--green-dark);
+}
+
+.kembali {
+  color: var(--green);
+  text-decoration: none;
+}
+
+/* INFO */
+.info-konfirmasi {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-box {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.info-box h3 {
+  margin-top: 0;
+}
+
+.info-box.warning {
+  background: #fff7cc;
+  border-color: #f0d000;
+}
+
+.note {
+  color: #c0392b;
+  margin-top: 10px;
+}
+
+/* ============================= */
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ============================= */
+/* HEADER / NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* LEFT LOGO */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-img {
+  width: 56px;
+  height: auto;
+}
+
+.logo-text h1 {
+  font-size: 22px;
+  color: #0a5c3a;
+  font-weight: 700;
+}
+
+.logo-text span {
+  font-size: 14px;
+  color: #666;
+}
+
+/* MENU */
+.nav-center {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-center a {
+  text-decoration: none;
+  color: #222;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-center a:hover {
+  color: #0a5c3a;
+}
+
+/* ============================= */
+/* HALAMAN KONFIRMASI PEMBAYARAN */
+.confirm-container {
+  max-width: 720px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.confirm-title {
+  font-size: 26px;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #222;
+}
+
+/* FORM */
+.confirm-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #444;
+}
+
+.confirm-form input,
+.confirm-form textarea,
+.confirm-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.confirm-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* BUTTON */
+.confirm-form button {
+  width: 100%;
+  padding: 14px;
+  background: #0a5c3a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.confirm-form button:hover {
+  opacity: 0.9;
+}
+
+/* INFO */
+.confirm-note {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-center {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .confirm-container {
+    margin: 40px 15px;
+    padding: 22px;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ============================= */
+/* HEADER LOCKED STYLE */
+/* ============================= */
+
+.navbar {
+  height: 86px; /* KUNCI TINGGI */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px; /* KUNCI PADDING */
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* KIRI */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 320px; /* KUNCI LEBAR */
+}
+
+.logo-img {
+  width: 56px;
+  height: 56px; /* KUNCI TINGGI */
+  object-fit: contain;
+}
+
+/* TEKS LOGO */
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.2; /* KUNCI JARAK BARIS */
+}
+
+.logo-text h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  white-space: nowrap; /* CEGAH PINDAH BARIS */
+}
+
+.logo-text span {
+  font-size: 13px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* TENGAH */
+.nav-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex: 1; /* KUNCI POSISI TENGAH */
+}
+
+.nav-center a {
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* KANAN */
+.nav-user {
+  min-width: 220px; /* KUNCI LEBAR */
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ============================= */
+/* RESPONSIVE (TETAP STABIL) */
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 14px 20px;
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .nav-left,
+  .nav-user {
+    min-width: auto;
+  }
+
+  .nav-center {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+
+.cek-pesanan-info {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.cek-pesanan-info a {
+  color: #2f6f4e;
+  font-weight: 600;
+  text-decoration: underline;
+}

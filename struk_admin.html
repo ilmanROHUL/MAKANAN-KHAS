@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Struk Pesanan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS DIPISAH -->
+  <link rel="stylesheet" href="css/struk_admin.css">
+</head>
+<body>
+
+<div class="struk">
+  <h2>Makanan Khas Rokan Hulu</h2>
+  <p>Struk Pembelian</p>
+  <hr>
+
+  <p><strong>Kode:</strong> <span id="kode"></span></p>
+  <p><strong>Tanggal:</strong> <span id="tanggal"></span></p>
+  <p><strong>Status:</strong> <span id="status"></span></p>
+
+  <hr>
+  <div id="produk"></div>
+
+  <div class="item total">
+    <span>Total</span>
+    <span>Rp <span id="total"></span></span>
+  </div>
+</div>
+
+<div class="cetak">
+  <button onclick="window.print()">🖨 Cetak Struk</button>
+</div>
+
+<script>
+  const index = localStorage.getItem("indexCetak");
+  const riwayat = JSON.parse(localStorage.getItem("riwayatPembelian")) || [];
+
+  if (index === null || !riwayat[index]) {
+    alert("Data struk tidak ditemukan");
+  } else {
+    const trx = riwayat[index];
+
+    document.getElementById("kode").innerText = trx.kode;
+    document.getElementById("tanggal").innerText = trx.tanggal;
+    document.getElementById("status").innerText = trx.status;
+
+    const produkDiv = document.getElementById("produk");
+    let total = 0;
+
+    trx.produk.forEach(p => {
+      const subtotal = p.harga * p.qty;
+      total += subtotal;
+
+      produkDiv.innerHTML += `
+        <div class="item">
+          <span>${p.nama} x${p.qty}</span>
+          <span>${subtotal.toLocaleString("id-ID")}</span>
+        </div>
+      `;
+    });
+
+    document.getElementById("total").innerText =
+      total.toLocaleString("id-ID");
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cek Status Pesanan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS DIPISAH -->
+  <link rel="stylesheet" href="css/cek_pesanan.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>🔍 Cek Status Pesanan</h2>
+
+  <input type="text" id="kodeInput" placeholder="Masukkan Kode Transaksi">
+  <button onclick="cekPesanan()">Cek Pesanan</button>
+
+  <div class="hasil" id="hasil">
+    <p><strong>Kode:</strong> <span id="kode"></span></p>
+    <p><strong>Tanggal:</strong> <span id="tanggal"></span></p>
+    <p><strong>Status:</strong> <span id="status"></span></p>
+
+    <hr>
+
+    <div id="daftarProduk"></div>
+
+    <hr>
+    <p><strong>Total: Rp <span id="total"></span></strong></p>
+  </div>
+</div>
+
+<script>
+function cekPesanan() {
+  const kodeCari = document.getElementById("kodeInput").value.trim();
+  const hasil = document.getElementById("hasil");
+
+  let riwayat = JSON.parse(localStorage.getItem("riwayatPembelian")) || [];
+
+  const pesanan = riwayat.find(item => item.kode === kodeCari);
+
+  if (!pesanan) {
+    alert("Kode transaksi tidak ditemukan");
+    hasil.style.display = "none";
+    return;
+  }
+
+  document.getElementById("kode").innerText = pesanan.kode;
+  document.getElementById("tanggal").innerText = pesanan.tanggal;
+
+  document.getElementById("status").innerHTML =
+    `<span class="status ${pesanan.status}">${pesanan.status}</span>`;
+
+  const daftar = document.getElementById("daftarProduk");
+  daftar.innerHTML = "";
+
+  let total = 0;
+  pesanan.produk.forEach(item => {
+    const subtotal = item.harga * item.qty;
+    total += subtotal;
+
+    daftar.innerHTML += `
+      <div class="produk">
+        <span>${item.nama} x${item.qty}</span>
+        <span>${subtotal.toLocaleString("id-ID")}</span>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").innerText =
+    total.toLocaleString("id-ID");
+
+  hasil.style.display = "block";
+}
+</script>
+
+</body>
+</html>

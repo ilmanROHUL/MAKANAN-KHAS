@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cek Pesanan</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="cekpesanan.css">
+</head>
+<body>
+
+  <div class="cek-container">
+
+    <h1>Cek Status Pesanan</h1>
+    <p>Masukkan nomor pesanan untuk melihat status dan detail barang</p>
+
+    <!-- FORM CEK -->
+    <div class="cek-form">
+      <input
+        type="text"
+        id="noPesanan"
+        placeholder="Contoh: ORD001"
+      >
+      <button onclick="cekPesanan()">Cek Pesanan</button>
+    </div>
+
+    <!-- HASIL -->
+    <div id="hasilPesanan"></div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="cekpesanan.js"></script>
+</body>
+</html>

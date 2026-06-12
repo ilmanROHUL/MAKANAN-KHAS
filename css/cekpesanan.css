@@ -1,0 +1,172 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #f2f5f4;
+  color: #333;
+}
+
+/* CONTAINER */
+.cek-container {
+  max-width: 800px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* TITLE */
+.cek-container h1 {
+  color: #1f5f43;
+  margin-bottom: 6px;
+}
+
+.cek-container p {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+/* FORM */
+.cek-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.cek-form input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.cek-form input:focus {
+  outline: none;
+  border-color: #1f5f43;
+}
+
+.cek-form button {
+  padding: 14px 22px;
+  border-radius: 8px;
+  border: none;
+  background: #1f5f43;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cek-form button:hover {
+  background: #174b35;
+}
+
+/* STATUS BOX */
+.status-box {
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 26px;
+}
+
+.dikemas {
+  background: #fff4cc;
+  color: #8a6d1d;
+}
+
+.dikirim {
+  background: #dbe9ff;
+  color: #1c4e8a;
+}
+
+.selesai {
+  background: #dff3e6;
+  color: #1f7a47;
+}
+
+/* TIMELINE */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  background: #e0e0e0;
+  z-index: 0;
+}
+
+.step {
+  position: relative;
+  z-index: 1;
+  width: 33%;
+  text-align: center;
+  color: #aaa;
+}
+
+.step span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.step.active {
+  color: #1f5f43;
+  font-weight: 600;
+}
+
+.step.active span {
+  background: #1f5f43;
+  color: #fff;
+}
+
+/* BARANG */
+.barang {
+  margin-top: 10px;
+}
+
+.barang h3 {
+  margin-bottom: 12px;
+  color: #1f5f43;
+}
+
+.barang-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed #ddd;
+  font-size: 15px;
+}
+
+.barang-item:last-child {
+  border-bottom: none;
+}
+
+/* TOTAL */
+.total {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px solid #eee;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: right;
+}

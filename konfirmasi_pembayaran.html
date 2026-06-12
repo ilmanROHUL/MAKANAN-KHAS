@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Konfirmasi Pembayaran</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/konfirmasi.css">
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<body>
+<!-- HEADER -->
+  <div id="header"></div>
+
+<section class="konfirmasi-container">
+
+  <h1 class="judul">Konfirmasi Pembayaran</h1>
+
+  <div class="konfirmasi-grid">
+
+    <!-- FORM KIRI -->
+    <!-- TAMBAHAN: id="formKonfirmasi" -->
+    <form class="form-konfirmasi" id="formKonfirmasi">
+
+      <div class="form-group">
+        <label>Kode Transaksi</label>
+        <!-- TAMBAHAN: id -->
+        <input type="text" id="kodeTransaksi" placeholder="Masukkan kode transaksi">
+      </div>
+
+      <div class="form-group">
+  <label>Metode Pembayaran</label>
+  <select id="metodePembayaran" onchange="cekMetode()">
+    <option value="">-- Pilih Metode --</option>
+    <option value="dana">DANA</option>
+  </select>
+</div>
+
+<!-- Info DANA (awal disembunyikan) -->
+<div class="form-group" id="infoDana" style="display: none;">
+  <label>Nomor DANA</label>
+  <div class="dana-box">
+    <strong>082387188492</strong><br>
+    <small>Ilman Sah</small>
+  </div>
+</div>
+
+
+      <div class="form-group">
+        <label>Bank Anda</label>
+        <!-- TAMBAHAN: id -->
+        <input type="text" id="bankAnda" placeholder="Nama bank Anda">
+      </div>
+
+      <div class="form-group">
+        <label>Rekening Atas Nama</label>
+        <!-- TAMBAHAN: id -->
+        <input type="text" id="atasNama" placeholder="Nama pemilik rekening">
+      </div>
+
+      <div class="form-group">
+        <label>Nominal Transfer</label>
+        <!-- TAMBAHAN: id -->
+        <input type="number" id="nominalTransfer" placeholder="Contoh: 120000">
+      </div>
+
+      <div class="form-group">
+        <label>Tanggal Pembayaran</label>
+        <!-- TAMBAHAN: id -->
+        <input type="date" id="tanggalBayar">
+      </div>
+
+      <div class="form-group">
+  <label>Bukti Pembayaran</label>
+  <small>
+    Bukti pembayaran akan dikirim langsung melalui WhatsApp admin.
+  </small>
+</div>
+
+
+      <div class="form-action">
+        <a href="#" class="kembali">← Kembali ke Beranda</a>
+       <button type="button" onclick="kirimKeWA()">
+  📲 Kirim Bukti via WhatsApp
+</button>
+
+        <p class="cek-pesanan-info">
+  Setelah konfirmasi anda bisa mengetahui status pesanan
+  <a href="cek_pesanan.html">Cek pesanan di sini</a>
+</p>
+
+      </div>
+
+    </form>
+
+    <!-- INFO KANAN -->
+    <div class="info-konfirmasi">
+
+      <!-- ✅ TAMBAHAN FITUR (RINGKASAN PESANAN) -->
+      <div class="info-box">
+        <h3>Ringkasan Pesanan</h3>
+        <p id="ringkasanPesanan">-</p>
+        <p>
+          <strong>Total Bayar: Rp <span id="totalBayar">0</span></strong>
+        </p>
+      </div>
+
+      <!-- KODE ASLI KAMU (TIDAK DIUBAH) -->
+      <div class="info-box warning">
+  Konfirmasi pembayaran yang masuk di luar jam operasional
+  akan diproses pada hari kerja berikutnya.
+</div>
+
+
+      <div class="info-box">
+        <h3>Jadwal Layanan</h3>
+        <p>
+          Senin – Jumat: 09.00 – 18.00 WIB<br>
+          WhatsApp: 082387188492 (chat only)<br>
+          Email: info@makanankhasrokanhulu.id
+        </p>
+
+        <p class="note">
+          Pesanan pada hari libur akan diproses di hari kerja berikutnya.
+        </p>
+      </div>
+
+      <div class="info-box">
+        <p>
+          Jika gagal upload bukti pembayaran, silakan kirim bukti melalui
+          WhatsApp dengan mencantumkan kode transaksi.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<footer class="site-footer">
+
+  <div class="footer-top">
+    <div class="footer-top-item">
+      <h3>Belanja Mudah & Aman</h3>
+      <p>Pesan makanan khas Rokan Hulu dengan cepat dan terpercaya.</p>
+    </div>
+
+    <div class="footer-top-item">
+      <h3>Anda Pelaku UMKM?</h3>
+      <p>Bergabung bersama kami dan perkenalkan produk Anda.</p>
+    </div>
+
+    <div class="footer-top-item">
+      <h3>Newsletter</h3>
+      <p>Dapatkan info promo dan produk terbaru.</p>
+    </div>
+  </div>
+
+  <div class="footer-main">
+
+    <div class="footer-col">
+      <h4>Makanan Khas Rokan Hulu</h4>
+      <p>
+        Wadah promosi dan penjualan makanan tradisional Rokan Hulu
+        yang mengangkat nilai budaya, rasa, dan kearifan lokal.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Hubungi Kami</h4>
+      <p>📍 Rokan Hulu, Riau</p>
+      <p>📧 MasakanRohul@gmail.com</p>
+      <p>📞 WhatsApp: 082387188492</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Ikuti Kami</h4>
+      <p>Instagram: Masakan Rohul</p>
+      <p>Facebook: Masakan Rohul</p>
+      <p>TikTok: Masakan Rohul</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Metode Pembayaran</h4>
+      <img src="images/payment.png" alt="Metode Pembayaran" class="payment-img">
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Makanan Khas Rokan Hulu — Menghadirkan Rasa, Menjaga Tradisi.
+  </div>
+
+</footer>
+
+<link rel="stylesheet" href="../css/keranjang.css">
+
+<script src="js/konfirmasi.js"></script>
+<script src="js/header.js"></script>
+<script src="js/admin.js"></script>
+<div id="header"></div>
+
+
+</body>
+</html>
+
+ 
